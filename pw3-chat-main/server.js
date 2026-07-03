@@ -103,6 +103,13 @@ wss.on("connection", (socket) => {
 
       // @TODO Implementar verificação de nickname duplicado
 
+      const nomeEmUso = [...clientes.values()].some(c => c.username.toLowerCase() === username.toLowerCase());
+      
+      if (nomeEmUso || username === "") {
+        enviar(socket, { tipo: "erro", texto: "Nome de usuário já está em uso ou é inválido."});
+        return;
+      }
+
       // Registra o cliente
       const cor = proximaCor();
       clientes.set(socket, { username, color: cor});
