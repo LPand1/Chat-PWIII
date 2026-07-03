@@ -152,7 +152,7 @@ wss.on("connection", (socket) => {
 
         broadcast({
           tipo: "sistema",
-          texto: `${username} saiu na sala.`,
+          texto: `${cliente.username} saiu na sala.`,
           usuarios: listaUsuarios(), 
       });
       })
